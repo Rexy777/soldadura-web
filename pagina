@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SoldaPro — Servicios de Soldadura y Metalmecánica Ligera</title>
+  <meta name="description" content="Soldadura a domicilio, fabricación de rejas, portones, barandas y muebles industriales. Reparaciones rápidas y trabajos personalizados con acabados profesionales." />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath fill='%23f59e0b' d='M28 196l84-136l24 44l92-44l-84 136l-24-44z'/%3E%3C/svg%3E" />
+  <style>
+    :root{
+      --bg: #0f172a; /* slate-900 */
+      --panel: #111827; /* gray-900 */
+      --muted:#94a3b8; /* slate-400 */
+      --text:#e5e7eb; /* gray-200 */
+      --brand:#f59e0b; /* amber-500 */
+      --brand-2:#22c55e; /* green-500 */
+      --ring: rgba(245,158,11,.35);
+      --card:#0b1220;
+    }
+    * { box-sizing: border-box }
+    html,body{margin:0;background:var(--bg);color:var(--text);font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, "Helvetica Neue", Arial, "Apple Color Emoji","Segoe UI Emoji";}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;height:auto}
+    .container{width:min(1100px, 92vw);margin-inline:auto}
+    .grid{display:grid;gap:1.25rem}
+    .btn{display:inline-flex;align-items:center;gap:.6rem;background:var(--brand);color:#111827;padding:.85rem 1.1rem;border-radius:999px;font-weight:700;border:2px solid transparent;}
+    .btn:hover{filter:brightness(1.05)}
+    .btn--ghost{background:transparent;border-color:var(--brand);color:var(--text)}
+    .badge{display:inline-flex;align-items:center;gap:.4rem;border:1px solid #1f2937;background:linear-gradient(180deg,#0b1220,#0f172a);color:var(--muted);padding:.35rem .6rem;border-radius:999px;font-size:.8rem}
+    header{position:sticky;top:0;background:rgba(15,23,42,.8);backdrop-filter:saturate(1.5) blur(10px);border-bottom:1px solid #1f2937;z-index:50}
+    nav{display:flex;align-items:center;justify-content:space-between;padding:.75rem 0}
+    nav ul{display:flex;gap:1rem;list-style:none;margin:0;padding:0}
+    nav a{padding:.5rem .75rem;border-radius:.55rem}
+    nav a:hover{background:#111827}
+    .hero{padding:5rem 0 3rem;background:
+      radial-gradient(1000px 600px at 8% -10%, rgba(245,158,11,.15), transparent 60%),
+      radial-gradient(800px 500px at 90% -20%, rgba(34,197,94,.12), transparent 60%)}
+    .hero h1{font-size: clamp(2rem, 2.2rem + 1.8vw, 3.5rem);line-height:1.05;margin:.5rem 0}
+    .hero p{color:var(--muted);font-size: clamp(1rem, .95rem + .5vw, 1.2rem)}
+    .hero-cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1rem}
+    .card{background:var(--card);border:1px solid #1f2937;border-radius:1.2rem;padding:1rem}
+    .section{padding:3rem 0;border-top:1px solid #1f2937}
+    .section h2{font-size: clamp(1.6rem, 1.3rem + .9vw, 2.2rem);margin:0 0 .75rem}
+    .muted{color:var(--muted)}
+    .services{grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));}
+    .service h3{margin:.2rem 0 .4rem;font-size:1.05rem}
+    .service p{margin:0;color:var(--muted);font-size:.95rem}
+    .pill{font-size:.8rem;border:1px solid #1f2937;padding:.25rem .55rem;border-radius:999px;color:var(--muted)}
+    .kpis{grid-template-columns: repeat(4,1fr)}
+    .kpi{display:flex;gap:.75rem;align-items:center}
+    .kpi strong{font-size:1.6rem}
+    .gallery{grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));}
+    .gallery img{border-radius:1rem;border:1px solid #1f2937;aspect-ratio:4/3;object-fit:cover;background:#0a0f1c}
+    .price-grid{grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));}
+    .price{background:linear-gradient(180deg,#0b1220,#0f172a);border:1px solid #1f2937;border-radius:1.2rem;padding:1.2rem;}
+    .price h3{margin:.2rem 0}
+    .price ul{margin:.6rem 0 0 1rem}
+    .price li{margin:.3rem 0}
+    .highlight{outline:2px solid var(--brand);box-shadow:0 0 0 .35rem var(--ring)}
+    .steps{grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));}
+    .testimonial{display:flex;gap:.8rem}
+    .avatar{inline-size:44px;block-size:44px;border-radius:999px;background:#111827;border:1px solid #1f2937}
+    form{display:grid;gap:.8rem}
+    input,textarea,select{background:#0b1220;border:1px solid #1f2937;color:var(--text);padding:.8rem;border-radius:.7rem}
+    input:focus,textarea:focus,select:focus{outline:2px solid var(--brand);box-shadow:0 0 0 .35rem var(--ring);border-color:transparent}
+    .footer{padding:2rem 0;color:var(--muted)}
+    .whatsapp{position:fixed;right:1rem;bottom:1rem;z-index:60}
+    .whatsapp a{display:inline-flex;align-items:center;gap:.6rem;background:var(--brand-2);color:#06220d;font-weight:800;padding:.9rem 1rem;border-radius:999px;border:2px solid transparent}
+    .whatsapp a:hover{filter:brightness(1.06)}
+
+    /* small tweaks */
+    .list-check{list-style:none;padding:0;margin:.5rem 0 0}
+    .list-check li{padding-left:1.6rem;position:relative}
+    .list-check li:before{content:"✓";position:absolute;left:.4rem;top:0;color:var(--brand-2);}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+    @media (max-width: 720px){
+      .kpis{grid-template-columns: repeat(2,1fr)}
+    }
+  </style>
+</head>
+<body>
+  <!-- WhatsApp Quick-CTA (cambia el número) -->
+  <div class="whatsapp">
+    <a href="https://wa.me/573001112233?text=Hola%20quiero%20cotizar%20un%20trabajo%20de%20soldadura" aria-label="Chatea por WhatsApp para cotizar">💬 Cotizar por WhatsApp</a>
+  </div>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#" style="display:flex;align-items:center;gap:.6rem;font-weight:800">
+          <span aria-hidden="true">⚡</span>
+          <span>SoldaPro</span>
+        </a>
+        <ul>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#portafolio">Portafolio</a></li>
+          <li><a href="#precios">Precios</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container grid" style="grid-template-columns: 1.2fr .8fr;align-items:center">
+        <div>
+          <span class="badge">Metalmecánica ligera ▪️ Soldadura a domicilio ▪️ Reparaciones express</span>
+          <h1>Soldadura profesional para tu hogar y negocio</h1>
+          <p>Fabricamos <strong>rejas, portones, barandas y muebles industriales</strong>. También hacemos <strong>reparaciones rápidas</strong> y trabajos personalizados con acabados profesionales.</p>
+          <div class="hero-cta">
+            <a href="#contacto" class="btn" aria-label="Ir a contacto para solicitar una cotización">Solicitar cotización</a>
+            <a href="#portafolio" class="btn btn--ghost" aria-label="Ver el portafolio de trabajos">Ver trabajos</a>
+          </div>
+          <!-- KPIs -->
+          <div class="grid kpis" style="margin-top:1.5rem">
+            <div class="kpi"><span aria-hidden="true">🛠️</span><div><strong>+200</strong><div class="muted">Trabajos entregados</div></div></div>
+            <div class="kpi"><span aria-hidden="true">⏱️</span><div><strong>24-72h</strong><div class="muted">Reparación express</div></div></div>
+            <div class="kpi"><span aria-hidden="true">⭐</span><div><strong>4.9/5</strong><div class="muted">Satisfacción</div></div></div>
+            <div class="kpi"><span aria-hidden="true">📍</span><div><strong>Servicio local</strong><div class="muted">A domicilio</div></div></div>
+          </div>
+        </div>
+        <div class="card" aria-hidden="true">
+          <img src="https://images.unsplash.com/photo-1507400493314-58194f9c0c54?q=80&w=1200&auto=format&fit=crop" alt="Soldador trabajando con chispas sobre metal" style="border-radius:1rem"/>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios" class="section">
+      <div class="container">
+        <h2>Servicios</h2>
+        <p class="muted">Soluciones prácticas y duraderas para hogar, comercio y obra.</p>
+        <div class="grid services" style="margin-top:1rem">
+          <article class="card service">
+            <div class="pill">Reparación rápida</div>
+            <h3>Arreglos a domicilio</h3>
+            <p>Soldamos bisagras, rejas rotas, marcos, sillas, camas y más. Desplazamiento rápido.</p>
+            <ul class="list-check">
+              <li>Diagnóstico en sitio</li>
+              <li>Entrega 24–72 horas</li>
+              <li>Garantía por escrito</li>
+            </ul>
+          </article>
+          <article class="card service">
+            <div class="pill">Fabricación</div>
+            <h3>Rejas, portones y barandas</h3>
+            <p>Estructuras a medida con pintura anticorrosiva y opción de instalación.</p>
+            <ul class="list-check">
+              <li>Medición y diseño</li>
+              <li>Acabado profesional</li>
+              <li>Instalación segura</li>
+            </ul>
+          </article>
+          <article class="card service">
+            <div class="pill">Diseño</div>
+            <h3>Mobiliario industrial</h3>
+            <p>Mesas, estanterías y soportes metálicos combinados con madera.</p>
+            <ul class="list-check">
+              <li>Diseños modernos</li>
+              <li>Hecho a medida</li>
+              <li>Resistente y funcional</li>
+            </ul>
+          </article>
+          <article class="card service">
+            <div class="pill">Empresas</div>
+            <h3>Mantenimiento y racks</h3>
+            <p>Refuerzo y mantenimiento de estanterías, estructuras y soportes.</p>
+            <ul class="list-check">
+              <li>Contratos mensuales</li>
+              <li>Atención prioritaria</li>
+              <li>Reportes de trabajo</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTAFOLIO / GALERÍA -->
+    <section id="portafolio" class="section">
+      <div class="container">
+        <h2>Portafolio</h2>
+        <p class="muted">Algunos trabajos y estilos que podemos fabricar.</p>
+        <div class="grid gallery" style="margin-top:1rem">
+          <img src="https://images.unsplash.com/photo-1484557052118-f32bd25b45b5?q=80&w=1200&auto=format&fit=crop" alt="Soldadura de una estructura metálica" />
+          <img src="https://images.unsplash.com/photo-1627562347918-0e1a8abfc4d1?q=80&w=1200&auto=format&fit=crop" alt="Baranda metálica moderna" />
+          <img src="https://images.unsplash.com/photo-1572989067460-4a720502f2d2?q=80&w=1200&auto=format&fit=crop" alt="Mesa estilo industrial con estructura metálica" />
+          <img src="https://images.unsplash.com/photo-1600093463592-8e10bb7341aa?q=80&w=1200&auto=format&fit=crop" alt="Portón metálico negro con textura" />
+        </div>
+      </div>
+    </section>
+
+    <!-- PRECIOS / PAQUETES -->
+    <section id="precios" class="section">
+      <div class="container">
+        <h2>Precios orientativos</h2>
+        <p class="muted">Los valores pueden variar según medidas, materiales y acabados.</p>
+        <div class="grid price-grid" style="margin-top:1rem">
+          <div class="price">
+            <div class="pill">Express</div>
+            <h3>Reparación básica</h3>
+            <p class="muted">Desde <strong>$60.000</strong></p>
+            <ul>
+              <li>Soldadura puntual (bisagra, grieta, pieza suelta)</li>
+              <li>Desplazamiento local</li>
+              <li>Entrega 24–72h</li>
+            </ul>
+          </div>
+          <div class="price highlight">
+            <div class="pill">Popular</div>
+            <h3>Protecciones y rejas</h3>
+            <p class="muted">Desde <strong>$260.000/m²</strong></p>
+            <ul>
+              <li>Diseño y medición en sitio</li>
+              <li>Pintura anticorrosiva</li>
+              <li>Instalación incluida</li>
+            </ul>
+          </div>
+          <div class="price">
+            <div class="pill">Personalizado</div>
+            <h3>Mueble industrial</h3>
+            <p class="muted">Desde <strong>$380.000</strong></p>
+            <ul>
+              <li>Diseño a medida</li>
+              <li>Estructura metálica + madera</li>
+              <li>Acabado premium</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESO -->
+    <section class="section">
+      <div class="container">
+        <h2>¿Cómo trabajamos?</h2>
+        <div class="grid steps" style="margin-top:.5rem">
+          <div class="card"><strong>1) Diagnóstico</strong><p class="muted">Nos envías fotos o visitamos tu espacio para medir y evaluar.</p></div>
+          <div class="card"><strong>2) Cotización</strong><p class="muted">Te enviamos el valor con detalle de materiales y mano de obra.</p></div>
+          <div class="card"><strong>3) Fabricación</strong><p class="muted">Corte, soldadura y acabado con pintura anticorrosiva.</p></div>
+          <div class="card"><strong>4) Instalación</strong><p class="muted">Montaje seguro y entrega con garantía por escrito.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section class="section">
+      <div class="container">
+        <h2>Opiniones</h2>
+        <div class="grid" style="grid-template-columns:1.1fr 1fr;margin-top:1rem">
+          <div class="card testimonial">
+            <div class="avatar" aria-hidden="true"></div>
+            <div>
+              <strong>Laura G.</strong>
+              <p class="muted">“Me instalaron las rejas del apartamento. Trabajo limpio, puntual y bonito.”</p>
+            </div>
+          </div>
+          <div class="card testimonial">
+            <div class="avatar" aria-hidden="true"></div>
+            <div>
+              <strong>Carlos R.</strong>
+              <p class="muted">“Arreglaron la puerta del negocio en el mismo día. Súper recomendados.”</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMULARIO DE CONTACTO / COTIZACIÓN RÁPIDA -->
+    <section id="contacto" class="section">
+      <div class="container">
+        <h2>Solicita tu cotización</h2>
+        <p class="muted">Cuéntanos qué necesitas y te responderemos el mismo día hábil.</p>
+        <div class="grid" style="grid-template-columns:1.1fr .9fr;align-items:start;margin-top:1rem">
+          <form class="card" id="quoteForm" onsubmit="return handleSubmit(event)">
+            <label for="nombre" class="sr-only">Nombre</label>
+            <input id="nombre" name="nombre" placeholder="Tu nombre" required />
+
+            <label for="telefono" class="sr-only">Teléfono o WhatsApp</label>
+            <input id="telefono" name="telefono" placeholder="Teléfono o WhatsApp" required />
+
+            <label for="servicio" class="sr-only">Tipo de servicio</label>
+            <select id="servicio" name="servicio" required>
+              <option value="" disabled selected>Selecciona un servicio</option>
+              <option>Reparación rápida</option>
+              <option>Rejas / Protecciones</option>
+              <option>Portones</option>
+              <option>Barandas</option>
+              <option>Mueble industrial</option>
+              <option>Mantenimiento empresarial</option>
+            </select>
+
+            <label for="descripcion" class="sr-only">Descripción</label>
+            <textarea id="descripcion" name="descripcion" rows="4" placeholder="Describe medidas, material, ubicación y cualquier detalle útil" required></textarea>
+
+            <div class="grid" style="grid-template-columns:1fr 1fr">
+              <div>
+                <label for="ancho" class="sr-only">Ancho (cm)</label>
+                <input type="number" id="ancho" name="ancho" placeholder="Ancho (cm)" min="0" />
+              </div>
+              <div>
+                <label for="alto" class="sr-only">Alto (cm)</label>
+                <input type="number" id="alto" name="alto" placeholder="Alto (cm)" min="0" />
+              </div>
+            </div>
+
+            <button class="btn" type="submit">Calcular estimado</button>
+            <p id="estimado" class="muted" aria-live="polite"></p>
+          </form>
+
+          <aside class="card">
+            <strong>¿Por qué elegirnos?</strong>
+            <ul class="list-check">
+              <li>Garantía de 6 meses</li>
+              <li>Pintura anticorrosiva incluida</li>
+              <li>Atención a domicilio</li>
+              <li>Asesoría de diseño sin costo</li>
+            </ul>
+            <div style="margin-top:1rem">
+              <strong>Horario</strong>
+              <p class="muted">Lunes a sábado, 8:00–18:00</p>
+              <strong>Correo</strong>
+              <p class="muted"><a href="mailto:hola@soldapro.co">hola@soldapro.co</a></p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- PREGUNTAS FRECUENTES -->
+    <section class="section">
+      <div class="container">
+        <h2>Preguntas frecuentes</h2>
+        <details class="card"><summary><strong>¿Trabajan a domicilio?</strong></summary><p class="muted">Sí, cubrimos la zona local. Para fabricaciones grandes tomamos medidas en sitio y producimos en taller.</p></details>
+        <details class="card"><summary><strong>¿Cuánto tarda un trabajo?</strong></summary><p class="muted">Reparaciones: 24–72h. Fabricaciones: 3–10 días según complejidad y agenda.</p></details>
+        <details class="card"><summary><strong>¿Qué materiales usan?</strong></summary><p class="muted">Usamos acero al carbono y tubos estructurales. También trabajamos acero inoxidable bajo pedido.</p></details>
+        <details class="card"><summary><strong>¿Incluye pintura?</strong></summary><p class="muted">Sí, aplicamos base anticorrosiva y esmalte. También ofrecemos opciones premium (poliuretano o electrostático).</p></details>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="section">
+      <div class="container card" style="display:flex;flex-wrap:wrap;align-items:center;gap:1rem;justify-content:space-between">
+        <div>
+          <h2 style="margin:0">¿Listo para empezar?</h2>
+          <p class="muted" style="margin:.2rem 0 0">Envíanos medidas y fotos por WhatsApp y cotizamos hoy.</p>
+        </div>
+        <a class="btn" href="https://wa.me/573001112233?text=Hola%20quiero%20cotizar%20un%20trabajo%20de%20soldadura">Hablar por WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container" style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center">
+      <div>© <span id="year"></span> SoldaPro. Todos los derechos reservados.</div>
+      <div>
+        <a href="#" class="muted">Política de privacidad</a> ·
+        <a href="#" class="muted">Términos</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Datos estructurados básicos para negocio local -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "HomeAndConstructionBusiness",
+      "name": "SoldaPro",
+      "image": "https://images.unsplash.com/photo-1507400493314-58194f9c0c54",
+      "description": "Servicios de soldadura y metalmecánica ligera: reparaciones, rejas, portones, barandas y muebles industriales.",
+      "areaServed": "Local",
+      "telephone": "+57-300-111-2233",
+      "openingHours": "Mo-Sa 08:00-18:00"
+    }
+  </script>
+
+  <script>
+    // Año dinámico
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Calculadora simple de estimado (muy orientativa)
+    function handleSubmit(e){
+      e.preventDefault();
+      const servicio = document.getElementById('servicio').value;
+      const ancho = parseFloat(document.getElementById('ancho').value || 0);
+      const alto = parseFloat(document.getElementById('alto').value || 0);
+      const estimado = document.getElementById('estimado');
+
+      // precios base muy generales
+      const base = {
+        'Reparación rápida': 60000,
+        'Rejas / Protecciones': 260000,
+        'Portones': 1200000,
+        'Barandas': 480000,
+        'Mueble industrial': 380000,
+        'Mantenimiento empresarial': 250000
+      };
+
+      let total = base[servicio] || 0;
+
+      // Si hay medidas, ajustar (m2) para items de fabricación
+      const area = (ancho>0 && alto>0) ? (ancho/100) * (alto/100) : 0; // m^2
+      if(['Rejas / Protecciones','Barandas','Portones'].includes(servicio) && area>0){
+        // multiplicador aproximado por área (simplificado)
+        total = Math.max(total, base[servicio] * Math.max(1, area));
+      }
+
+      estimado.innerHTML = `Estimado orientativo: <strong>$${new Intl.NumberFormat('es-CO').format(Math.round(total))}</strong>. <br/>El valor final puede variar según materiales, complejidad e instalación.`;
+      estimado.scrollIntoView({behavior:'smooth', block:'nearest'});
+      return false;
+    }
+  </script>
+</body>
+</html>
